@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel bibliotekarza</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav>
+    <a th:href="@{/books}">Katalog</a>
+    <a th:href="@{/my-loans}">Moje rezerwacje</a>
+    <a th:href="@{/librarian}">Panel bibliotekarza</a>
+</nav>
+<main>
+    <h1>Panel bibliotekarza</h1>
+
+    <h2>Wszystkie wypożyczenia</h2>
+    <table>
+        <thead>
+        <tr>
+            <th>Czytelnik</th><th>Książka</th><th>Status</th><th>Termin zwrotu</th><th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="l : ${loans}">
+            <td th:text="${l.user.firstName + ' ' + l.user.lastName}">Jan Kowalski</td>
+            <td th:text="${l.book.title}">Tytuł</td>
+            <td><span class="badge" th:classappend="'status-' + ${l.status}" th:text="${l.status}">STATUS</span></td>
+            <td th:text="${l.dueDate != null} ? ${l.dueDate} : '-'">-</td>
+            <td>
+                <form th:if="${l.status.name() == 'RESERVED'}"
+                      th:action="@{/librarian/loans/{id}/borrow(id=${l.id})}" method="post">
+                    <button type="submit">Wydaj</button>
+                </form>
+                <form th:if="${l.status.name() == 'BORROWED'}"
+                      th:action="@{/librarian/loans/{id}/return(id=${l.id})}" method="post">
+                    <button type="submit">Przyjmij zwrot</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(loans)}">
+            <td colspan="5" class="empty">Brak wypożyczeń.</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="card">
+        <h2>Dodaj książkę</h2>
+        <form th:action="@{/librarian/books}" method="post">
+            <input type="text" name="title" placeholder="Tytuł" required>
+            <input type="text" name="author" placeholder="Autor" required>
+            <input type="text" name="category" placeholder="Kategoria">
+            <input type="number" name="totalCopies" value="1" min="1" required>
+            <button type="submit">Dodaj</button>
+        </form>
+    </div>
+</main>
+</body>
+</html>

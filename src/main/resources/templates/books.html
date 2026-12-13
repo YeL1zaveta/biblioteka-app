@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Katalog książek</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav>
+    <a th:href="@{/books}">Katalog</a>
+    <a th:href="@{/my-loans}">Moje rezerwacje</a>
+    <a th:href="@{/librarian}">Panel bibliotekarza</a>
+</nav>
+<main>
+    <h1>Katalog książek</h1>
+
+    <form class="search" th:action="@{/books}" method="get">
+        <input type="text" name="q" th:value="${q}" placeholder="Szukaj po tytule lub autorze">
+        <button type="submit">Szukaj</button>
+    </form>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Tytuł</th><th>Autor</th><th>Kategoria</th><th>Dostępność</th><th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="b : ${books}">
+            <td th:text="${b.title}">Tytuł</td>
+            <td th:text="${b.author}">Autor</td>
+            <td th:text="${b.category}">Kategoria</td>
+            <td>
+                <span class="badge" th:classappend="${b.available} ? 'available' : 'unavailable'"
+                      th:text="${b.available} ? ${b.availableCopies} + ' / ' + ${b.totalCopies} + ' dostępne' : 'Niedostępna'">
+                    dostępne
+                </span>
+            </td>
+            <td>
+                <form th:action="@{/books/{id}/reserve(id=${b.id})}" method="post">
+                    <button type="submit" th:disabled="${!b.available}">Zarezerwuj</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(books)}">
+            <td colspan="5" class="empty">Brak książek spełniających kryteria.</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

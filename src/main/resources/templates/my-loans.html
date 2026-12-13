@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pl" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Moje rezerwacje</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav>
+    <a th:href="@{/books}">Katalog</a>
+    <a th:href="@{/my-loans}">Moje rezerwacje</a>
+    <a th:href="@{/librarian}">Panel bibliotekarza</a>
+</nav>
+<main>
+    <h1>Moje rezerwacje i wypożyczenia</h1>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Książka</th><th>Autor</th><th>Status</th><th>Termin zwrotu</th><th></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="l : ${loans}">
+            <td th:text="${l.book.title}">Tytuł</td>
+            <td th:text="${l.book.author}">Autor</td>
+            <td><span class="badge" th:classappend="'status-' + ${l.status}" th:text="${l.status}">STATUS</span></td>
+            <td th:text="${l.dueDate != null} ? ${l.dueDate} : '-'">-</td>
+            <td>
+                <form th:if="${l.status.name() == 'RESERVED'}"
+                      th:action="@{/my-loans/{id}/cancel(id=${l.id})}" method="post">
+                    <button type="submit" class="danger">Anuluj</button>
+                </form>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(loans)}">
+            <td colspan="5" class="empty">Nie masz jeszcze żadnych rezerwacji.</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

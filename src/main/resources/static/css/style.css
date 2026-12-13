@@ -1,0 +1,25 @@
+* { box-sizing: border-box; }
+body { font-family: Arial, sans-serif; margin: 0; background: #f4f5f7; color: #222; }
+nav { background: #2c3e50; padding: 12px 24px; display: flex; gap: 20px; }
+nav a { color: #fff; text-decoration: none; font-weight: bold; }
+nav a:hover { text-decoration: underline; }
+main { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+h1 { margin-top: 0; }
+table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 6px; overflow: hidden; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e3e5e8; }
+th { background: #ecf0f3; }
+button { padding: 6px 12px; border: 0; border-radius: 4px; background: #2980b9; color: #fff; cursor: pointer; }
+button:disabled { background: #b0b7bd; cursor: not-allowed; }
+button.danger { background: #c0392b; }
+input[type=text], input[type=number] { padding: 7px; border: 1px solid #c5c9ce; border-radius: 4px; }
+.search { display: flex; gap: 8px; margin-bottom: 16px; }
+.badge { padding: 2px 8px; border-radius: 10px; font-size: 12px; color: #fff; }
+.available { background: #27ae60; }
+.unavailable { background: #c0392b; }
+.status-RESERVED { background: #e67e22; }
+.status-BORROWED { background: #2980b9; }
+.status-RETURNED { background: #7f8c8d; }
+.status-CANCELLED { background: #95a5a6; }
+.card { background: #fff; padding: 16px; border-radius: 6px; margin-top: 24px; }
+.card form { display: flex; gap: 8px; flex-wrap: wrap; }
+.empty { color: #777; }
